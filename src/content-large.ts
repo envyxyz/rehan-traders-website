@@ -1200,9 +1200,10 @@ export const guides: Guide[] = [
           "Yes, sometimes. Safe Mode starts Android with downloaded apps turned off. On most Android phones, hold the power button, then press and hold Power off until Safe mode appears. If touch works there, remove recently added apps. iPhones have no Safe Mode; update the iPhone instead.",
       },
       {
-        h: "Why does my screen touch by itself (ghost touch)?",
+        h: "Is the screen pressing by itself (ghost touch)?",
         answer:
           "Ghost touches come from damage to the touch layer, often after a drop or pressure, from moisture on or under the glass, a cracked protector, or a faulty charger. If it stops when the charger is unplugged and the screen is dry, it was not the screen.",
+        link: { phrase: "Ghost touches", href: "/guides/ghost-touch" },
       },
       {
         h: "Does dead touch need new glass or a whole new screen?",
@@ -1240,6 +1241,7 @@ export const guides: Guide[] = [
     part: "glass",
     services: ["touch-glass-replacement", "screen-replacement"],
     ...g2,
+    updated: "2026-11-29", // 29 Nov: links the ghost touch guide
   },
   {
     slug: "what-decides-phone-repair-price-lahore",
@@ -1387,6 +1389,85 @@ export const guides: Guide[] = [
     services: ["battery-charging", "iphone"],
     published: "2026-11-18",
     updated: "2026-11-18",
+  },
+  {
+    slug: "ghost-touch",
+    title: "Ghost touch: why is my phone screen touching by itself?",
+    seo: {
+      title: "Ghost touch: phone screen tapping by itself",
+      description: "Phone tapping or typing by itself? Check the charger, protector and Safe Mode first, then see if the touch glass needs changing.",
+    },
+    answer:
+      "Ghost touch is the screen tapping, typing or swiping when nobody touches it. Unplug the charger, take off the screen protector and dry the screen first; if the taps stop, the screen itself is fine. If they carry on in Safe Mode, or started after a drop, the touch layer is damaged and needs new touch glass or a new screen.",
+    sections: [
+      {
+        h: "Why does my phone screen touch by itself (touch khud se chal raha hai)?",
+        answer:
+          "The touch sensor under the glass reads tiny electrical changes from your finger, so anything else that changes them can fake a tap. Water or sweat on the screen does it, and so can a cracked protector, electrical noise from a bad charger, an app with a bug, or a damaged touch layer. When it happens tells you which one.",
+        table: {
+          head: ["When it happens", "Most likely cause"],
+          rows: [
+            ["Only while charging", "The charger, cable or socket"],
+            ["After rain, sweat or a wet wipe", "Moisture on the glass"],
+            ["Under a cracked or bubbled protector", "The protector"],
+            ["Only inside one app", "That app, not the screen"],
+            ["After a drop, often in one spot", "The touch layer or the screen"],
+          ],
+        },
+      },
+      {
+        h: "Ghost touch only when charging (charging par touch khud chalta hai)",
+        answer:
+          "A cheap or faulty charger can put electrical noise on the phone, and the touch sensor reads that noise as taps. Apple's advice is to unplug accessories and, if the screen then works, try a different outlet, cable or charger. If the taps stop every time you unplug, your screen doesn't need a repair; the charger needs replacing.",
+      },
+      {
+        h: "What should I try before paying for a repair?",
+        answer:
+          "Work through these free steps in order and test after each one. Apple and Google give much the same list for touch that is too sensitive or acts on its own. If touch is dead rather than pressing itself, our guide on touch not working covers that instead.",
+        link: { phrase: "touch not working", href: "/guides/touch-not-working" },
+        list: [
+          "Unplug the charger, cable, earphones or any adapter.",
+          "Restart the phone, or force restart it with the buttons if the screen won't let you.",
+          "Dry the screen and wipe it with a soft cloth.",
+          "Take off the case and screen protector and test again. Google warns that a protector may not go back on once removed.",
+          "On Android, start in Safe Mode: hold the power button, then press and hold Power off until Safe mode appears. If the taps stop there, remove recent apps one at a time.",
+          "Install any waiting system update.",
+        ],
+        steps: true,
+      },
+      {
+        h: "When is ghost touch a hardware fault?",
+        answer:
+          "When the taps keep coming with no charger, no protector, a dry screen and Safe Mode on, the fault is in the phone, not in an app. A drop can damage the touch layer while the picture still looks perfect, and the damaged area then sends taps of its own. These signs point the same way.",
+        list: [
+          "It started after a drop, a knock or pressure in a pocket.",
+          "It keeps pressing the same corner or strip of the screen.",
+          "It began after the screen was changed somewhere else, so the new screen or its connector needs a look.",
+          "The screen is lifting away from the frame. The battery behind it may be swelling: unplug the charger, switch the phone off and never press on it.",
+        ],
+      },
+      {
+        h: "Does ghost touch need new touch glass or a full screen (sirf glass ya poori screen)?",
+        answer:
+          "It depends on where the touch layer sits in your phone and on the state of the panel. If the picture is clean, with no lines, black patches or flicker, the shop can often replace just the touch glass and keep your original display. Lines or patches as well mean the panel is damaged, and the screen is changed.",
+        link: { phrase: "replace just the touch glass", href: touchGlassHref },
+      },
+      {
+        h: `Getting ghost touch checked at ${atShop}`,
+        answer: `${site.name} checks the phone free of cost and tells you whether new touch glass or a new screen fixes it, what it will cost, and whether it can be repaired at all, before any work starts. A short video helps: record the screen tapping by itself and send it with your model on WhatsApp to ${site.phone.display}.`,
+        link: { phrase: "a new screen", href: "/repairs/screen-replacement" },
+      },
+    ],
+    faq: [
+      { q: "Mobile ka touch khud ba khud chal raha hai. Kya screen kharab hai?", a: "Not always. Unplug the charger, take off the protector and dry the screen first. If the taps carry on after that, and in Safe Mode too, the touch layer needs a check." },
+      { q: "Can a screen protector cause ghost touch?", a: "Yes. A cracked, bubbled or lifted protector can fake taps. Peel it off and test; Google notes the same protector may not stick back on." },
+      { q: "Is there an app that fixes ghost touch?", a: "No app repairs a damaged touch layer. A touch test app, or the touch test some phones have built in, only shows where the false taps land. That is still useful: a recording of it shows the shop the fault." },
+      { q: "Does water cause ghost touch?", a: "Water or sweat on the glass can, and the taps stop once the screen is dry. If water got inside the phone, switch it off and do not charge it; our guide on a phone that fell in water has the steps." },
+    ],
+    part: "glass",
+    services: ["touch-glass-replacement", "screen-replacement"],
+    published: "2026-11-29",
+    updated: "2026-11-29",
   },
 ]
 
