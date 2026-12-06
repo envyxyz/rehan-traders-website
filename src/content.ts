@@ -526,9 +526,9 @@ export const reviewsPage = {
 
 export const visitPage = {
   title: "Mobile repair shop in Hafeez Center, Lahore",
-  lede: "Rehan Traders is Shop G-88, Ground Floor, Hafeez Center, Main Boulevard, Block E1, Gulberg III, Lahore 54660. The shop has repaired phones here since 2010. It is a walk-in shop: bring the phone and it is checked free of cost.",
+  lede: "Among the mobile shops in Hafeez Center, Rehan Traders is Shop G-88, Ground Floor, Hafeez Center, Main Boulevard, Block E1, Gulberg III, Lahore 54660. The shop has repaired phones here since 2010. It is a walk-in shop: bring the phone and it is checked free of cost.",
   contactTitle: "Contact number and WhatsApp",
-  contactText: `The number for Shop G-88 is ${site.phone.display}. It is the same number for calls and WhatsApp, and WhatsApp is the quickest way to reach the shop. Hafeez Center has many shops, and this is the number of one of them, not a directory for the building.`,
+  contactText: `The number for Shop G-88 is ${site.phone.display}. It is the same number for calls and WhatsApp, and WhatsApp is the quickest way to reach the shop. Hafeez Center has many mobile shops, and this is the number of one of them, not a directory for the building.`,
   contactSend: "Send the exact model and a photo of the fault, and the shop replies with a quote. Prices are not published online because parts prices change daily.",
   repairsTitle: "What the shop repairs",
   repairsText: "Eight repairs have their own page, each with its questions answered.",
