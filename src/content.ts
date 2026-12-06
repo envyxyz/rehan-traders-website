@@ -411,6 +411,13 @@ export const footer = {
     // Warranty page publishes only once Adnan confirms terms
   ],
   directions: "Directions on Google Maps",
+  /** The shop's own profiles, the same ones as site.sameAs (minus Maps and Threads). rel="me" links them to the site. */
+  socials: [
+    { label: "Instagram", href: "https://www.instagram.com/rehantraders.lab/" },
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61596135745889" },
+    { label: "TikTok", href: "https://www.tiktok.com/@rehantraders.lab" },
+    { label: "YouTube", href: "https://www.youtube.com/@rehantraderslab" },
+  ],
   legalLinks: [
     { label: "Privacy", href: "/privacy" },
     { label: "Terms", href: "/terms" },

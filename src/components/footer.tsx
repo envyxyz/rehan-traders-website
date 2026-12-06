@@ -78,6 +78,14 @@ export function Footer() {
                   <Icon icon={ArrowUpRight} size="sm" />
                 </a>
               </p>
+              <p className="flex flex-wrap gap-x-5">
+                {footer.socials.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="me noopener noreferrer" className={linkClass}>
+                    {l.label}
+                    <span className="sr-only">, {ui.externalLink}</span>
+                  </a>
+                ))}
+              </p>
             </address>
           </div>
           <Group title={footer.groups.legal} className="lg:col-span-1">
