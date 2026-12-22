@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { BookButton } from "@/components/book-button"
+import { BrandLinks } from "@/components/brand-links"
 import { BrandPage } from "@/components/brand-page"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { CtaBand } from "@/components/cta-band"
@@ -18,7 +19,7 @@ import { ServiceCard } from "@/components/service-card"
 import { Heading, Linked, Text } from "@/components/typography"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
-import { actions, breadcrumbs, guidesPage, repairsPage, site } from "@/content"
+import { actions, breadcrumbs, guidesPage, nav, repairsPage, site } from "@/content"
 import { brands, guides, reviews, services } from "@/content-large"
 import { faqSchema, serviceSchema, storeSchema } from "@/lib/schema"
 import { pageMeta } from "@/lib/page-meta"
@@ -52,6 +53,7 @@ export default async function ServicePage({ params }: PageProps) {
   const relatedServices = services.filter((s) => service.related.includes(s.slug))
   const proof = reviews.items.filter((r) => service.proof?.includes(r.author))
   const forThis = guides.filter((g) => g.services.includes(service.slug))
+  const forBrands = brands.filter((b) => b.repairs.includes(service.slug))
   const a = repairsPage.answers
   const actionsRow = (from: string) => (
     <div className="flex flex-wrap items-center gap-3">
@@ -62,6 +64,11 @@ export default async function ServicePage({ params }: PageProps) {
         <a href={site.whatsapp.withText(repairsPage.whatsapp(service.title))} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-from={from} aria-label={actions.whatsappLabel}>
           <WhatsAppIcon />
           {actions.whatsapp}
+        </a>
+      </Button>
+      <Button asChild size="lg" variant="line">
+        <a href={site.phone.href} data-track="call" data-track-from={from}>
+          {nav.call}
         </a>
       </Button>
     </div>
@@ -85,7 +92,7 @@ export default async function ServicePage({ params }: PageProps) {
                 className="mb-3"
               />
               <Heading as="h1" size="display-xl" rule>
-                {service.title}
+                {service.h1 ?? service.title}
               </Heading>
               <Text tone="muted" size="body-md" className="mt-4 max-w-xl">
                 {service.short}
@@ -136,7 +143,7 @@ export default async function ServicePage({ params }: PageProps) {
                   ),
                 },
                 { title: a.time, text: service.answers.time },
-                { title: a.price, text: a.priceText },
+                { title: a.price, text: <Linked link={a.priceLink}>{a.priceText}</Linked> },
                 { title: a.warranty, text: a.warrantyText },
                 {
                   title: a.next,
@@ -182,6 +189,14 @@ export default async function ServicePage({ params }: PageProps) {
                 )}
               </section>
             ))}
+            {forBrands.length > 0 && (
+              <section className="mt-12">
+                <Heading as="h2" size="title-lg">
+                  {repairsPage.byBrandTitle}
+                </Heading>
+                <BrandLinks items={forBrands} />
+              </section>
+            )}
           </article>
         </Container>
       </Section>

@@ -193,9 +193,15 @@ function Pricing() {
         </Reveal>
         <Reveal className="lg:col-span-7">
           <Points items={c.points} />
-          <Button asChild size="lg" arrow wide className="mt-7">
-            <Link href="/quote">{actions.getQuote}</Link>
-          </Button>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Button asChild size="lg" arrow wide>
+              <Link href="/quote">{actions.getQuote}</Link>
+            </Button>
+            <Link href={c.guide.href} className={textLink}>
+              {c.guide.label}
+              <Icon icon={ArrowRight} size="sm" />
+            </Link>
+          </div>
         </Reveal>
       </Container>
     </Section>
@@ -285,7 +291,7 @@ function Faq() {
         <SectionHead title={home.faq.title} link={{ href: "/faq", label: actions.allQuestions }} className="lg:col-span-4 lg:flex-col lg:items-start lg:justify-start" />
         <Reveal className="lg:col-span-8">
           <Accordion className="border-t border-hairline">
-            {faq.slice(0, 5).map((f) => (
+            {faq.slice(0, 6).map((f) => (
               <AccordionItem key={f.q}>
                 <AccordionTrigger>{f.q}</AccordionTrigger>
                 <AccordionContent>

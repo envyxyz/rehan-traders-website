@@ -16,9 +16,9 @@ import { actions, estimate, facts, faq, googleRating, process as shopProcess, si
 // vague) picks which ones llms-full.txt quotes.
 export const reviews = {
   rating: googleRating,
-  count: 55,
-  asOf: "2026-11-23",
-  asOfLabel: "23 November 2026",
+  count: 60,
+  asOf: "2026-12-23",
+  asOfLabel: "23 December 2026",
   // The listing page shows every review. The write-a-review link (https://g.page/r/CUvWWzrw4sFhEBE/review) is for
   // QR cards and WhatsApp follow-ups, not for "Read reviews".
   url: site.mapsUrl,
@@ -66,6 +66,8 @@ export const reviews = {
 export type Service = {
   slug: string
   title: string
+  /** The page's h1, when it should say more than the `title` used on cards, menus and messages. */
+  h1?: string
   short: string
   long: string
   faults: string[]
@@ -101,6 +103,7 @@ export const services: Service[] = [
   {
     slug: "touch-glass-replacement",
     title: "Touch glass replacement",
+    h1: "Touch glass replacement in Lahore",
     short: "Cracked glass replaced on its own. Your original display stays.",
     long: "Rehan Traders first checks that the display under the cracked glass still works. If it does, this is a mobile glass replacement: the cracked glass is separated from the display under heat and vacuum and new glass is laminated on. You keep the display your phone came with and pay for new glass, not a whole new screen.",
     faults: ["Cracked glass", "Scratched glass", "Touch not working"],
@@ -143,6 +146,7 @@ export const services: Service[] = [
   {
     slug: "galaxy-z-fold-flip",
     title: "Foldables (Duo, Z Series, Pixel)",
+    h1: "Fold and Flip phone repair in Lahore",
     short: "Outer glass, inner screen and hinge on all foldables, including Duo, Galaxy Z Series and Pixel Fold.",
     long: "Outer glass, inner screen and hinge repairs on all foldables, including Duo, every Galaxy Z Series generation and Pixel Fold. The shop tries to save the damaged panel first and replaces it only when it cannot be saved.",
     faults: ["Outer glass", "Inner screen", "Hinge", "Blank display", "Lines on screen"],
@@ -184,6 +188,7 @@ export const services: Service[] = [
   {
     slug: "iphone",
     title: "iPhone repair",
+    h1: "iPhone repair in Lahore",
     short: "Screen, back glass, Face ID, battery and charging.",
     long: "iPhone screens, back glass, Face ID, batteries, cameras and charging faults, fixed at the open bench.",
     faults: ["Screen", "Back glass", "Face ID", "Battery", "Charging", "Camera"],
@@ -205,18 +210,21 @@ export const services: Service[] = [
       { q: "Why is my iPhone camera shaking or showing black (camera mein vibration)?", a: "A drop can damage the camera's stabiliser or loosen its cable, which makes the picture shake or go black. Rehan Traders checks the camera at the bench in Hafeez Center and tells you whether it needs the cable seated again or a camera part." },
       { q: "My iPhone battery has swollen (battery phool gayi). Is it dangerous?", a: "A swollen battery can catch fire, so stop charging it and do not press on it. At the bench it is removed carefully and disposed of straight away. A swollen battery is not handed back." },
       { q: "Face ID stopped working after the screen broke. Can it be fixed?", a: "Often the fault is in the Face ID parts at the top of the screen, which can be hurt in the same fall. The free check at Shop G-88 tests Face ID before any screen work, so you know what is wrong and what the repair involves." },
+      { q: "Where can I get my iPhone fixed in Lahore?", a: `Rehan Traders fixes iPhones at Shop G-88, Ground Floor, Hafeez Center, Main Boulevard, Gulberg III, Lahore: screens, back glass, batteries, charging ports, cameras and Face ID faults. Checking is free and you hear the price before work starts. Call or WhatsApp ${site.phone.display}.` },
+      { q: "How much does Face ID repair cost?", a: "It depends on the iPhone model and on which part has failed, so no figure is published. The fault can be in the sensors at the top of the screen, their cable or the board. The free check finds which, and the shop tells you whether it can be repaired and what it will cost before any work." },
     ],
     related: ["touch-glass-replacement", "battery-charging", "board-repair"],
     answers: { model: "Send your exact iPhone model on WhatsApp and the shop confirms the repair, or bring it in for the free check.", time: timeDepends },
     proof: ["Faizan I.", "Junaid B.", "Usama N.", "Muhammad U."],
     seo: {
-      title: "iPhone repair in Lahore, Hafeez Center",
-      description: "iPhone repair at Hafeez Center, Lahore: screen, back glass, Face ID, battery and charging. Free checking. WhatsApp 0305 8874839.",
+      title: "iPhone repair Lahore, fixed at Hafeez Center",
+      description: "Get your iPhone fixed at Shop G-88, Hafeez Center, Lahore: screen, back glass, battery, charging and Face ID. Free checking. 0305 8874839.",
     },
     intro: "Rehan Traders does iPhone repair in Lahore at Shop G-88, Ground Floor, Hafeez Center: cracked screens, back glass, batteries, charging, cameras and Face ID. Every iPhone gets a free check first, and you hear what is wrong, whether it can be fixed, the price and the time before any work starts.",
     detail: [
       { h: "What is repaired on an iPhone (iPhone mein kya kya repair hota hai)?", p: ["The open bench works on the front glass and display, cracked back glass, batteries, the charging port, cameras and Face ID. Deeper faults on the logic board, such as a dead phone or charging that stops at the board, go under the microscope for board-level repair.", "If only the front glass is cracked and the display still gives a clean picture, the glass can be changed on its own and your iPhone keeps its display. If the display is damaged, the screen is replaced."], link: { phrase: "board-level repair", href: "/repairs/board-repair" } },
       { h: "Which repair does my iPhone need?", p: ["The same symptom can have different causes, so the check matters. A phone that will not charge may have a blocked port, a worn battery or a fault on the board. These are the signs that point to each repair."], list: ["Shattered front glass, but colors and touch are normal: glass replacement.", "Lines, black patches or no picture: screen replacement.", "Face ID unavailable after a drop or liquid: Face ID check.", "Battery health warning, sudden shutdowns or a jumping percentage: battery.", "Cable charges only at an angle or not at all: charging port or board.", "Camera shows black, shakes or will not focus: camera check.", "Cracked back glass with loose pieces near the camera: back glass."] },
+      { h: "iPhone screen change in Lahore: new glass or a new display?", p: ["If the picture under the cracks is clean and touch works everywhere, the front glass can be changed and your iPhone keeps the display it came with. Lines, black patches or a dead picture mean the display is damaged, and that needs a full screen replacement.", "On the iPhone 11 and later, a display that Apple has not verified can show an Unknown Part message in Settings, under General, then About. It is worth asking which screen you are being offered, and what your phone will show, before you agree."], link: { phrase: "full screen replacement", href: "/repairs/screen-replacement" } },
       { h: "Before you bring your iPhone in", p: ["Back up to iCloud or a computer if the screen still works. If the phone has been in water, do not charge it or switch it on: current through wet circuits causes board damage. Do not press on cracked glass, and never use a pin or needle in the charging port.", "If the battery has swollen and the screen is lifting, stop charging it, do not press it back down and do not heat it. Bring it in as it is."] },
       { h: "How an iPhone is checked and repaired at the bench", p: ["Every iPhone goes on a numbered job card. The check tests the display, Face ID, battery health and cameras so faults already there are written down before work starts. A cracked front glass with a good display goes to heat and vacuum separation; power and charging faults are traced with a multimeter and schematics under the microscope.", "After the repair, touch and sensors are tested again. The water-resistance seal is re-applied on request, but no repaired phone should be treated as water resistant. The iPhone is then sealed in a pouch for collection.", "A battery change can bring up an \"Unknown Part\" or \"Important Battery Message\" in Settings. Our guide on the iPhone Unknown Part message explains why it appears and what decides whether it goes away."], link: { phrase: "the iPhone Unknown Part message", href: "/guides/iphone-unknown-part-battery-message" } },
       { h: "iPhone not charging: port, battery or board?", p: ["Lint packed into the port and worn pins are common, but not the only cause. The battery can be at fault, and so can the charging circuit on the logic board, which a cheap car charger or a power surge can damage. In that case even a new port will not help.", "At the bench, the multimeter and schematics show whether power gets through the port to the charging chips. If the port passes power but the board does not take it, the repair is micro-soldering on the board, not a new connector."], link: { phrase: "Lint packed into the port", href: "/guides/phone-not-charging" } },
@@ -229,6 +237,7 @@ export const services: Service[] = [
   {
     slug: "screen-replacement",
     title: "Screen replacement",
+    h1: "Phone screen replacement in Lahore",
     short: "Lines, black, green or flickering screens replaced.",
     long: "When the display itself is damaged, with lines, a pink or green screen, a black or blank display or flicker, the screen is replaced. If only the glass is cracked, touch glass replacement keeps your original display instead.",
     faults: ["Lines on screen", "Black or blank display", "Green or white screen", "Flickering"],
@@ -249,6 +258,7 @@ export const services: Service[] = [
       { q: "Can I keep using a phone with lines or a spreading black spot?", a: "For a short time, but these faults usually grow, and a panel that goes fully black can stop you reaching your data. Back up first, then bring it in for the free check at Shop G-88." },
       { q: "Are there different screen options for my phone?", a: "For many models, yes, and the part you choose affects the price and any warranty. Rehan Traders explains the options for your model at the check or on WhatsApp before any work starts, and you decide." },
       { q: "My phone fell and the screen is black, but it still rings (screen black, phone chal raha hai). What is wrong?", a: "Usually the display panel or its connection has failed while the rest of the phone works. The free check tells you which one it is before anything is replaced." },
+      { q: "Can a green line on the screen be repaired without a new screen (green line repair)?", a: "Rarely. A line that stays after a restart and does not appear in a screenshot comes from the display hardware. If a loose or dirty connector is the cause, cleaning and reseating it can bring the picture back, and the free check looks for that first. If the panel itself is damaged, it has to be replaced." },
     ],
     related: ["touch-glass-replacement", "galaxy-z-fold-flip", "water-damage-data-recovery"],
     answers: { model: "iPhone, Samsung, Google Pixel, OnePlus and other brands. Send your exact model on WhatsApp and the shop confirms it.", time: "A normal screen change can take as little as 60 minutes, depending on parts and the model. Complex devices such as foldables can take up to a day. Never guaranteed." },
@@ -268,6 +278,7 @@ export const services: Service[] = [
   {
     slug: "battery-charging",
     title: "Battery and charging",
+    h1: "Phone battery and charging repair in Lahore",
     short: "Batteries that drain fast and ports that will not charge.",
     long: "Battery replacement and charging port repair. Swollen batteries are removed and disposed of safely.",
     faults: ["Battery drains fast", "Swollen battery", "Not charging", "Loose charging port"],
@@ -289,6 +300,7 @@ export const services: Service[] = [
       { q: "Why does my phone get hot while charging (charging pe phone garam)?", a: "A little warmth is normal. Real heat usually means a worn cell, a damaged port pin or a fault in the charging circuit. The free check at Hafeez Center finds which one before anything is changed." },
       { q: "Can pocket lint stop a phone from charging (charging jack mein kachra)?", a: "Yes. Lint packs into the bottom of USB-C and Lightning ports until the cable cannot seat fully. Cleaning it out often brings charging back without any new part." },
       { q: "Can a damaged charger or cable harm my phone (kharab charger se nuksan)?", a: "It can. A frayed cable or an unstable adapter can bend port pins and stress the charging circuit. Replace damaged cables, and use a sound charger after a repair." },
+      { q: "My phone's charging board is faulty (charging board kharab hai). Can it be fixed?", a: "Usually, yes. On many Android phones the charging port sits on a small separate board at the bottom of the phone, and that part can be replaced. On others the port is repaired on its own. The free check shows whether the fault is the port, the small board, the battery or the motherboard." },
     ],
     related: ["iphone", "board-repair", "ipad-tablet"],
     answers: { model: askModel, time: timeDepends },
@@ -308,6 +320,7 @@ export const services: Service[] = [
   {
     slug: "water-damage-data-recovery",
     title: "Water damage and data recovery",
+    h1: "Water damage repair and phone data recovery in Lahore",
     short: "Wet or dead phones cleaned, repaired and your data recovered.",
     long: "Liquid-damaged and dead phones are opened, cleaned and repaired at board level, with your data recovered first where possible.",
     faults: ["Water damage", "Phone will not turn on", "Data recovery"],
@@ -326,12 +339,14 @@ export const services: Service[] = [
       { q: "My phone fell in tea, juice or salt water (chai ya namkeen pani). Is that worse?", a: "Usually, yes. Sugar and salt speed up corrosion on the board more than clean water does. Switch the phone off and bring it in quickly so the residue can be cleaned off before it does more damage." },
       { q: "Will my phone be waterproof again after the repair (dobara waterproof hoga)?", a: "No. Rehan Traders re-applies the water-resistance seal on request, but a phone that has been opened should never be treated as water resistant. Keep it away from water after the repair." },
       { q: "My phone worked after getting wet but died days later. Can it still be fixed?", a: "Often, yes. Water left inside keeps corroding the board, which is why phones fail days later. The board can still be cleaned and repaired, though sooner is better. The free check tells you what can be saved." },
+      { q: "Is there a phone data recovery shop in Hafeez Center (data wapas chahiye)?", a: "Yes. Rehan Traders, Shop G-88, Ground Floor, Hafeez Center, Lahore, tries to recover photos, contacts and files from dead and water-damaged phones. What can be saved depends on the damage, and the free check tells you. For any device other than a phone, ask on WhatsApp first." },
+      { q: "Can data be recovered from a dead phone that never got wet?", a: "Often, if the storage chip is healthy. The photos are still on it, and the work is getting the board running long enough to copy them off. If the storage chip itself has failed, the data may be lost. Do not reset the phone, and bring it in for the free check." },
     ],
     related: ["board-repair", "screen-replacement", "battery-charging"],
     answers: { model: askModel, time: "Anywhere from 8 hours to several days, depending on how severe the damage is. Data recovery time depends on the phone's condition." },
     seo: {
-      title: "Water damaged phone repair, Lahore",
-      description: "Phone fell in water? Turn it off, do not charge it, and bring it to Hafeez Center, Lahore for cleaning, repair and data recovery.",
+      title: "Phone water damage, data recovery Lahore",
+      description: "Phone fell in water, or photos stuck on a dead phone? Keep it off and do not charge it. Free check and data recovery at Hafeez Center, Lahore.",
     },
     intro: "For water damage phone repair in Lahore, bring the phone to Rehan Traders, Shop G-88, Ground Floor, Hafeez Center, switched off and not charged. The phone is opened, the battery disconnected, the board cleaned of corrosion and repaired under the microscope, with your data recovered first where possible.",
     detail: [
@@ -345,6 +360,7 @@ export const services: Service[] = [
   {
     slug: "board-repair",
     title: "Motherboard repair",
+    h1: "Phone motherboard repair in Lahore",
     short: "Board-level faults found and fixed under the microscope.",
     long: "Motherboard faults, network and SIM faults, Face ID and no-power faults diagnosed and repaired under the microscope.",
     faults: ["No power", "No network or SIM", "Face ID", "Camera", "Vibration"],
@@ -384,6 +400,7 @@ export const services: Service[] = [
   {
     slug: "ipad-tablet",
     title: "iPad and tablet repair",
+    h1: "iPad and tablet repair in Lahore",
     short: "Tablet glass, screens, batteries and charging.",
     long: "Mainly iPad repairs: glass, screens, batteries and charging. Very old, obsolete tablets are not taken in.",
     faults: ["Cracked glass", "Screen", "Battery", "Charging"],
@@ -496,11 +513,10 @@ export const booking = {
     fault: { name: "Fault", title: "What's wrong with it?" },
     time: { name: "Visit", title: "When will you come in?" },
     details: { name: "Details", title: "Your name and number" },
-    review: { name: "Review", title: "Check and confirm" },
   },
   device: {
     label: "Device name",
-    placeholder: "Samsung Galaxy Z Fold8 Ultra",
+    placeholder: "iPhone 13 or Samsung A54",
     pickError: "Type your device name to continue.",
   },
   fault: {
@@ -509,6 +525,7 @@ export const booking = {
     /** Always offered after the service's faults; both open the description and photos. */
     open: openFaults,
     describe: "Describe the problem",
+    describeOptional: "Describe the problem (optional)",
     describePlaceholder: "What happened, and what does it do now?",
     describeError: "Describe the problem to continue.",
     problemError: "The description has a character we cannot send. Retype it as plain text.",
@@ -555,6 +572,10 @@ export const booking = {
     error: "Something in the form was not accepted. Go back, check it and try again.",
     limit: "That is 5 bookings in the last hour. Try again later, or message the shop on WhatsApp.",
   },
+  /** Under every step: the way out of the form for people who would rather chat or call. */
+  other: { lead: "Rather not fill a form?", whatsapp: "Message the shop" },
+  /** Prefilled from what is picked so far. Never the name or number. */
+  draftWhatsapp: (device: string | null, fault: string) => `Assalam o alaikum. I need a repair.\nPhone model: ${device ?? ""}\nFault: ${fault}`,
   /** Prefilled WhatsApp text: job number, device, fault (or the problem), time and name. */
   whatsapp: (b: BookingSummary) =>
     [
@@ -1247,8 +1268,8 @@ export const guides: Guide[] = [
     slug: "what-decides-phone-repair-price-lahore",
     title: "What decides a phone repair price in Lahore?",
     seo: {
-      title: "What decides a phone repair price in Lahore",
-      description: "Why one phone repair costs more than another in Lahore: the model, glass or screen, part quality and parts supply.",
+      title: "Phone repair cost in Lahore: what decides it",
+      description: "What does a phone repair cost in Lahore? It depends on the model, glass or panel, and part quality. What moves the price, and how to get a quote.",
     },
     answer:
       "Five things decide it: the model, what is actually damaged (glass, display or board), the quality of part you choose, whether that part is easy to get this week, and how much bench time the job takes. Nobody can quote honestly without knowing the model and seeing the fault.",
@@ -1309,15 +1330,15 @@ export const guides: Guide[] = [
     ],
     services: ["touch-glass-replacement", "screen-replacement"],
     published: "2026-11-15",
-    updated: "2026-11-15",
+    updated: "2026-12-23",
   },
   {
     // Facts from Apple Support, checked 18 Nov 2026: support.apple.com/en-us/102658 (Parts and Service History) and /101575 (iPhone battery and performance). Shop facts: PRODUCT.md, Adnan 30 Oct 2026.
     slug: "iphone-unknown-part-battery-message",
     title: "iPhone says Unknown Part or Important Battery Message after a battery change",
     seo: {
-      title: "iPhone Unknown Part battery alert, explained",
-      description: "Why an iPhone says Unknown Part or Important Battery Message after a battery change, whether it harms the phone, and how it is removed.",
+      title: "iPhone battery Unknown Part or not verified",
+      description: "iPhone says Unknown Part, or cannot verify the battery, after a battery change? What it means, whether it is harmful, and how it is removed.",
     },
     answer:
       "The iPhone could not verify the new battery as a genuine Apple part paired to your phone, so it labels it Unknown or says it cannot verify the battery. Apple says these messages do not stop you using the phone. Battery health may be hidden or inaccurate. With an original battery, the shop can remove the message.",
@@ -1349,6 +1370,11 @@ export const guides: Guide[] = [
             ["Any iPhone with Parts and Service History", "Battery: Unknown", "The part was not verified"],
           ],
         },
+      },
+      {
+        h: "Why does my iPhone say the battery is not verified or not recognized?",
+        answer:
+          "It is another way of saying Unknown Part. The iPhone reads data from the battery and checks it against what Apple holds for your phone. A copy battery, one taken from another iPhone, or one never linked to your phone after the repair cannot pass that check. If the message appears on an iPhone that was never opened, get the battery and its connector checked.",
       },
       {
         h: "How do I check what my iPhone says about its battery?",
@@ -1388,7 +1414,7 @@ export const guides: Guide[] = [
     part: "battery",
     services: ["battery-charging", "iphone"],
     published: "2026-11-18",
-    updated: "2026-11-18",
+    updated: "2026-12-23",
   },
   {
     slug: "ghost-touch",
@@ -1571,9 +1597,10 @@ export const brands: Brand[] = [
       { q: "Will my Galaxy fingerprint reader work after a new screen?", a: "That depends on the screen fitted and on which reader your Galaxy has, ultrasonic or optical. Ask before you agree, and the shop tells you what to expect for your phone." },
       { q: "Do you repair Galaxy Z Fold and Z Flip?", a: "Yes, as with every other foldable: inner screen, outer glass and hinge are all bench jobs, and the foldables page explains how they go." },
       { q: "Is this the Samsung service center in Hafeez Center?", a: "No. Rehan Traders is an independent repair lab at Shop G-88, not a Samsung service center. Warranty terms are set by Samsung, so while your phone is under warranty, ask Samsung's official service first. Out of warranty, or when you want a free check from the person who will work on the phone, bring it to G-88." },
+      { q: "Do you change the battery or screen on an S22 Ultra or S23 Ultra?", a: "Galaxy screens, glass and batteries are bench jobs at G-88. For an Ultra, send the exact model and a photo on WhatsApp first: the shop confirms the part and the repair for that phone, then quotes." },
     ],
     repairs: ["touch-glass-replacement", "screen-replacement", "battery-charging", "water-damage-data-recovery"],
-    guides: ["cracked-screen-glass-or-full-screen", "lines-on-phone-screen"],
+    guides: ["cracked-screen-glass-or-full-screen", "lines-on-phone-screen", "phone-fell-in-water"],
     others: ["google-pixel", "oneplus", "xiaomi"],
     proof: ["Junaid B.", "Haadi O.", "Usman G."],
     seo: {
@@ -1789,7 +1816,7 @@ export const brands: Brand[] = [
       { q: "Is this the Oppo service center in Hafeez Center?", a: "No. Rehan Traders is an independent repair lab at Shop G-88, not an Oppo service center. Warranty terms are set by Oppo, so while your phone is under warranty, ask Oppo's official service first. Out of warranty, or when you want a free check from the person who will work on the phone, bring it to G-88." },
     ],
     repairs: ["touch-glass-replacement", "screen-replacement", "battery-charging", "board-repair"],
-    guides: ["cracked-screen-glass-or-full-screen", "phone-not-charging"],
+    guides: ["cracked-screen-glass-or-full-screen", "phone-not-charging", "what-decides-phone-repair-price-lahore"],
     others: ["vivo", "oneplus", "infinix"],
     seo: {
       title: "Oppo repair in Lahore, Hafeez Center",
@@ -1858,13 +1885,15 @@ export const brands: Brand[] = [
       { q: "My Vivo is dead and does not charge. Can it be saved?", a: "The free check at the bench tells you whether it is the battery, the port or the board, and what each repair costs." },
       { q: "Do you replace a Vivo battery?", a: "Yes. Batteries and charging ports are bench jobs, and a battery that has swollen is taken out and disposed of safely straight away." },
       { q: "Is this the Vivo service center in Hafeez Center?", a: "No. Rehan Traders is an independent repair lab at Shop G-88, not a Vivo service center. Warranty terms are set by Vivo, so while your phone is under warranty, ask Vivo's official service first. Out of warranty, or when you want a free check from the person who will work on the phone, bring it to G-88." },
+      { q: "What is the contact number for Vivo repair in Hafeez Center?", a: `${site.phone.display}, by call or WhatsApp. This is the number of Rehan Traders at Shop G-88, not Vivo's customer care line, so use it for a repair, a quote or a visit here.` },
+      { q: "Do you have a Vivo repair price list for Pakistan?", a: "No list is published. Part rates move daily, and a flat Y-series screen and a curved V-series one are different jobs. Send your model and a photo on WhatsApp for a quote, or hear the price at the counter after the free check." },
     ],
     repairs: ["touch-glass-replacement", "screen-replacement", "battery-charging", "board-repair"],
-    guides: ["cracked-screen-glass-or-full-screen", "battery-draining-fast"],
+    guides: ["cracked-screen-glass-or-full-screen", "battery-draining-fast", "what-decides-phone-repair-price-lahore"],
     others: ["oppo", "oneplus", "infinix"],
     seo: {
-      title: "Vivo repair in Lahore, Hafeez Center",
-      description: "Vivo repair in Lahore at Hafeez Center: Y, V and X screens, glass, battery and charging. Free checking first. WhatsApp 0305 8874839.",
+      title: "Vivo repair center, Hafeez Center Lahore",
+      description: "Independent Vivo repair at Shop G-88, Hafeez Center, Lahore: screen, glass, battery, charging. Free check, then a quote. Contact 0305 8874839.",
     },
   },
   {
@@ -1875,7 +1904,7 @@ export const brands: Brand[] = [
     image: "microscope-bench",
     detailPhoto: "parts-drawers",
     intro: [
-      { text: "Infinix makes four lines you meet in Lahore: Hot, Note, Zero and Smart. All of them sit under Transsion Holdings, the same company that owns Tecno and itel, and the brand's official after-sales network in Pakistan is Carlcare. Rehan Traders is an independent bench in Hafeez Center, which suits the owner who wants a repair today and a second opinion on what it needs." },
+      { text: "Infinix makes four lines you meet in Lahore: Hot, Note, Zero and Smart. All of them sit under Transsion Holdings, the same company that owns Tecno and itel, and the brand's official after-sales network in Pakistan is Carlcare. Rehan Traders is an independent bench in Hafeez Center, which suits an owner whose phone is out of warranty, or who wants a second opinion on what it needs." },
       { text: "Every Infinix repair starts with a free check of the phone. You hear the fault and the price before any work, and you decide." },
     ],
     seriesTitle: "What breaks on Infinix phones",
@@ -1928,13 +1957,14 @@ export const brands: Brand[] = [
       { q: "Why does my Infinix charge slowly now?", a: "All-Round FastCharge runs at full speed only with the matching charger and cable. The shop tries known-good ones first, then the port and the board." },
       { q: "My Infinix keeps restarting on the logo. What is wrong?", a: "It could be software, storage or the board. Bring it in for the free check, and the shop tells you which and what it will cost." },
       { q: "Can only the cracked glass of my Infinix be replaced?", a: "Yes, when the panel under the crack still works. An Infinix with lines, black patches or dead touch zones needs the whole screen replaced instead." },
+      { q: "How do I contact the shop about my Infinix?", a: `Message or ring ${site.phone.display} with the model name and what the phone is doing; a photo helps. You reach the repair bench in Hafeez Center directly. Carlcare handles its own warranty cases, so contact them for those.` },
     ],
     repairs: ["touch-glass-replacement", "screen-replacement", "battery-charging", "board-repair"],
-    guides: ["battery-draining-fast", "phone-not-turning-on"],
+    guides: ["battery-draining-fast", "phone-not-turning-on", "what-decides-phone-repair-price-lahore"],
     others: ["tecno", "vivo", "xiaomi"],
     seo: {
-      title: "Infinix repair in Lahore, Hafeez Center",
-      description: "Infinix repair in Lahore at Hafeez Center: Hot, Note, Zero and Smart screens, charging and boards. Free checking first. 0305 8874839.",
+      title: "Infinix repair center, Hafeez Center Lahore",
+      description: "Infinix Hot, Note, Zero or Smart broken? Independent repair lab at G-88, Hafeez Center, Lahore. Free check first. Contact 0305 8874839.",
     },
   },
   {
@@ -1999,13 +2029,14 @@ export const brands: Brand[] = [
       { q: "Why does my Xiaomi charge slowly?", a: "Fast charging needs the matching charger and cable. The shop tries known-good ones, then looks at the port and the board." },
       { q: "My Poco got hot and died. Can it be saved?", a: "Possibly. Heat can damage the battery or a board part. The free check says which, and the shop tells you plainly whether it can be repaired." },
       { q: "Is this the Xiaomi or Redmi service center in Lahore?", a: "No. Rehan Traders is an independent repair lab at Shop G-88, not a Xiaomi service center. Warranty terms are set by Xiaomi, so while your phone is under warranty, ask Xiaomi's official service first. Out of warranty, or when you want a free check from the person who will work on the phone, bring it to G-88." },
+      { q: "Where can I get a Redmi repaired in Hafeez Center?", a: "On the ground floor, at Shop G-88. Redmi, Redmi Note, Poco and Mi phones are all checked free at the counter, Monday to Saturday, 11 AM to 10 PM. If you are coming from far, send the model on WhatsApp before you travel." },
     ],
     repairs: ["touch-glass-replacement", "screen-replacement", "battery-charging", "board-repair"],
-    guides: ["cracked-screen-glass-or-full-screen", "phone-not-charging"],
+    guides: ["cracked-screen-glass-or-full-screen", "phone-not-charging", "what-decides-phone-repair-price-lahore"],
     others: ["infinix", "oppo", "vivo"],
     seo: {
-      title: "Xiaomi, Redmi and Mi repair in Lahore",
-      description: "Xiaomi, Redmi, Poco and Mi repair in Lahore at Hafeez Center: screens, glass, charging and boards. Free checking. 0305 8874839.",
+      title: "Xiaomi, Redmi repair center in Lahore",
+      description: "Redmi, Xiaomi, Poco and Mi repair at G-88, Hafeez Center, Lahore: panel, glass, battery, charging. Independent shop, free check. 0305 8874839.",
     },
   },
   {
@@ -2075,13 +2106,14 @@ export const brands: Brand[] = [
       { q: "My Tecno Pova battery has swollen. What should I do?", a: "Stop charging it and bring it to Shop G-88. A swollen battery is replaced, and the old one is removed and disposed of safely straight away." },
       { q: "Do you repair the Tecno Phantom V Fold and Flip?", a: "Yes. Phantom V Fold and Flip owners get the same foldable repair as anyone else: outer glass, inner screen and hinge." },
       { q: "Should I go to Carlcare or to a shop in Hafeez Center?", a: "Under warranty, Carlcare. Out of warranty, or when you want a free check from the person who will work on the phone, bring it to G-88." },
+      { q: "Which number do I call for Tecno repair in Lahore?", a: `For a repair at Hafeez Center, dial ${site.phone.display} or use the same number on WhatsApp. It belongs to Rehan Traders, an independent shop. It is not a Tecno or Carlcare helpline, and warranty claims go to Carlcare.` },
     ],
     repairs: ["touch-glass-replacement", "screen-replacement", "battery-charging", "galaxy-z-fold-flip"],
-    guides: ["phone-not-charging", "battery-draining-fast"],
+    guides: ["phone-not-charging", "battery-draining-fast", "what-decides-phone-repair-price-lahore"],
     others: ["infinix", "xiaomi", "samsung"],
     seo: {
-      title: "Tecno repair in Lahore, Hafeez Center",
-      description: "Tecno repair in Lahore at Hafeez Center: Spark, Camon, Pova and Phantom screens, charging and batteries. Free checking. 0305 8874839.",
+      title: "Tecno repair center, Hafeez Center Lahore",
+      description: "Tecno screen, battery or charging fault? Rehan Traders, an independent shop in Hafeez Center, Lahore, checks it free. Contact 0305 8874839.",
     },
   },
 ]

@@ -63,7 +63,7 @@ export function BookingSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      {/* No description: the flow's "Step 1 of 5" line sits under the title instead. */}
+      {/* No description: the flow's "Step 1 of 4" line sits under the title instead. */}
       <SheetContent
         side="center"
         frame={picking ? "fit-height max-w-4xl" : "sm:max-h-dialog sm:max-w-md"}

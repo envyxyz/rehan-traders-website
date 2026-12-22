@@ -121,7 +121,7 @@ export const articleSchema = (g: Guide) => ({
   mainEntityOfPage: guideUrl(g),
   // The guide's infographic (scripts/figures.mjs), then the photo of the first repair it leads to (the generated share image has a hashed name).
   image: [
-    ...(g.figure ? [{ "@type": "ImageObject", url: `${site.url}/guides/figures/${g.slug}.png`, name: g.figure.title, caption: g.figure.caption }] : []), // a guide without a drawing has no PNG
+    ...(g.figure ? [`${site.url}/guides/figures/${g.slug}.png`] : []), // a guide without a drawing has no PNG
     `${site.url}/images/${services.find((s) => s.slug === g.services[0])?.image ?? "storefront"}-og.jpg`,
   ],
   inLanguage: "en-PK",

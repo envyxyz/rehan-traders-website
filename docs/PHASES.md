@@ -331,3 +331,11 @@ Phone hero rework (claim above the h1, stacked buttons, first lede sentence hidd
 - **Guide meta:** iPhone Unknown Part guide title 60 and description 135 characters (were 66 and 150).
 - **/visit:** title "Mobile repairing shop in Hafeez Center, G-88" and description with "Contact number", the wording of the searches it ranks 2 for (285 impressions, 0.7% CTR). Compare CTR on 21 Dec.
 - **Checks:** typecheck, lint, build pass; `retrieve-check` 27/27. Desktop screenshots in `../.agency/build/website-shots/seo-2026-11-23/`.
+
+### 2026-12-23 · Audit fixes: brand pages, repair page headings, four-step booking, iPhone and guide copy
+
+- **Why** (audit in `../.agency/build/audit-2026-12/`): the Vivo, Infinix, Tecno and Xiaomi pages had 854 impressions and 1 click; 38 bookings started, 15 sent; the iPhone page had 533 impressions at 1.3% CTR; two guides had never been crawled.
+- **Booking:** four steps (device, fault, time, details). The review step is gone and its summary sits on the details step, so GA4 gets no `review` step after this date. "Not sure" needs no description for a visit (a quote still does). WhatsApp and call links under every step. A double click cannot send early.
+- **Pages:** keyword h1s on repair pages, new titles and descriptions for eight pages, new FAQs, an iPhone section, guide edits, brand links, call button on repair and brand pages, review count 60 as of 23 Dec.
+- **Checks:** typecheck, lint, build pass; `retrieve-check` 29/29; brand page overlap at most 23%. E2e in Chrome (Edge is not on this machine): 374 passed, 46 skipped, 2 failed (`phone.spec.ts` "floating chrome" passed 3 of 3 reruns; `nav.spec.ts` "spam scrolling", failing since before this change).
+- **Compare on 20 January:** brand page clicks 1 to 10+, iPhone CTR 1.3% to 2.5%, forms sent per start 39% to 50%+, call taps 8 to 20, the two guides indexed.

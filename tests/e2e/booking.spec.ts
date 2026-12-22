@@ -2,9 +2,9 @@ import { expect, test, type Page } from "@playwright/test"
 import sharp from "sharp"
 
 import { actions, assistant, site } from "../../src/content"
-import { booking, services } from "../../src/content-large"
+import { booking, holidays, services } from "../../src/content-large"
 import { book, upload } from "../../worker/book"
-import { BOOKING_LIMIT } from "../../src/lib/booking"
+import { BOOKING_LIMIT, bookingDays } from "../../src/lib/booking"
 import { pickDevice } from "./helpers"
 
 // The UI tests stub /api/book and /api/upload, so nothing reaches the real Apps Script (no row, no email, no Drive
@@ -26,13 +26,12 @@ async function pickDeviceAndFault(page: Page, faultName = "Charging") {
 async function fillDetails(page: Page, name = "Ali Test", phone = "0300 1234567") {
   await page.getByLabel(booking.details.name).fill(name)
   await page.getByLabel(booking.details.phone).fill(phone)
-  await next(page)
 }
 
 test("books a visit and hands off to WhatsApp", async ({ page }) => {
   await stubBook(page, 200, { ok: true, job: "RT-0042" })
   await page.goto("/book")
-  await expect(page.getByText(booking.progress(1, 5, booking.steps.device.name))).toBeVisible()
+  await expect(page.getByText(booking.progress(1, 4, booking.steps.device.name))).toBeVisible()
   await pickDeviceAndFault(page)
 
   // The wheel starts on the first open time; roll the hour once to prove it moves.
@@ -41,11 +40,10 @@ test("books a visit and hands off to WhatsApp", async ({ page }) => {
   await page.keyboard.press("ArrowDown")
   const label = (await page.getByText(booking.time.picked("")).textContent())!.replace(booking.time.picked(""), "")
   await next(page)
+  await expect(page.getByRole("heading", { name: booking.steps.details.title })).toBeFocused()
   await fillDetails(page)
 
-  await expect(page.getByRole("heading", { name: booking.steps.review.title })).toBeFocused()
   await expect(page.getByText("Samsung Galaxy Z Fold5", { exact: true })).toBeVisible()
-  await expect(page.getByText("0300 1234567")).toBeVisible()
   await page.getByRole("button", { name: booking.review.submit }).click()
 
   await expect(page).toHaveURL("/book/confirmed")
@@ -91,6 +89,44 @@ test("takes several faults, a description and a photo, and sends them", async ({
   expect(sent).toMatchObject({ fault: booking.fault.open[0], problem: "- battery <20% by noon, +91 charger", photos: ["a".repeat(33)] })
 })
 
+test('books a visit on "Not sure" with no description', async ({ page }) => {
+  let sent: Record<string, unknown> = {}
+  await page.route("/api/book", (route) => {
+    sent = route.request().postDataJSON()
+    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, job: "RT-0045" }) })
+  })
+  await page.goto("/book")
+  await pickDeviceAndFault(page, booking.fault.open[0])
+  await next(page)
+  await fillDetails(page)
+  await page.getByRole("button", { name: booking.review.submit }).click()
+  await expect(page).toHaveURL("/book/confirmed")
+  expect(sent).toMatchObject({ fault: booking.fault.open[0] })
+  expect(sent).not.toHaveProperty("problem")
+})
+
+test("a quote still needs the description", async ({ page }) => {
+  await page.goto("/book?service=iphone")
+  await pickDeviceAndFault(page, booking.fault.open[0])
+  await page.getByRole("button", { name: actions.getQuote }).click()
+  await expect(page.locator("form").getByRole("alert")).toHaveText(booking.fault.describeError)
+  await expect(page.getByRole("heading", { name: booking.steps.fault.title })).toBeVisible()
+})
+
+test("the WhatsApp way out carries what is picked, never the number", async ({ page }) => {
+  await page.goto("/book")
+  const link = page.locator("form").getByRole("link", { name: booking.other.whatsapp })
+  const url = async () => new URL((await link.getAttribute("href"))!)
+  expect((await url()).host).toBe("wa.me")
+  await pickDeviceAndFault(page)
+  await next(page)
+  await fillDetails(page)
+  const text = (await url()).searchParams.get("text")!
+  expect(text).toContain("Samsung Galaxy Z Fold5")
+  expect(text).not.toContain("0300")
+  expect(text).not.toContain("Ali Test")
+})
+
 test("asks for a quote from a repair card link", async ({ page }) => {
   await stubBook(page, 200, { ok: true, job: "RT-0043" })
   await page.goto("/book?service=galaxy-z-fold-flip")
@@ -117,6 +153,7 @@ test("shows each validation error, and Back keeps answers", async ({ page }) => 
   await next(page) // a time is always picked on the wheel
 
   await fillDetails(page, "  ", "0400 1234567")
+  await page.getByRole("button", { name: booking.review.submit }).click()
   await expect(page.getByText(booking.details.nameError)).toBeVisible()
   await expect(page.getByText(booking.details.phoneError)).toBeVisible()
   await expect(page.getByLabel(booking.details.phone)).toHaveAttribute("aria-invalid", "true")
@@ -139,7 +176,7 @@ test("still confirms with a local reference when the Sheet is down", async ({ pa
   expect(decodeURIComponent(wa!)).toMatch(/Booking No\. WEB-/)
 })
 
-async function reviewAndSend(page: Page) {
+async function bookAndSend(page: Page) {
   await page.goto("/book")
   await pickDeviceAndFault(page)
   await next(page)
@@ -158,7 +195,7 @@ const sheetDown: [string, (page: Page) => Promise<unknown>][] = [
 for (const [name, setup] of sheetDown)
   test(`falls back to the WhatsApp reference on ${name}`, async ({ page }) => {
     await setup(page)
-    await reviewAndSend(page)
+    await bookAndSend(page)
     await expect(page).toHaveURL("/book/confirmed")
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(booking.confirmed.failedTitle)
     await expect(page.getByText(/^WEB-[0-9A-Z]{6}$/)).toBeVisible()
@@ -167,9 +204,9 @@ for (const [name, setup] of sheetDown)
     expect(wa.searchParams.get("text")).toMatch(/Booking No\. WEB-/)
   })
 
-test("a 400 from the Worker keeps the customer on the review step with the error", async ({ page }) => {
+test("a 400 from the Worker keeps the customer on the last step with the error", async ({ page }) => {
   await stubBook(page, 400, { ok: false, error: "invalid" })
-  await reviewAndSend(page)
+  await bookAndSend(page)
   await expect(page.locator("form").getByRole("alert")).toHaveText(booking.review.error)
   await expect(page).toHaveURL("/book")
   await expect(page.getByRole("button", { name: booking.review.submit })).toBeEnabled() // can try again
@@ -177,7 +214,7 @@ test("a 400 from the Worker keeps the customer on the review step with the error
 
 test("a 429 from the Worker shows the limit message and books nothing", async ({ page }) => {
   await stubBook(page, 429, { ok: false, error: "limit" })
-  await reviewAndSend(page)
+  await bookAndSend(page)
   await expect(page.locator("form").getByRole("alert")).toHaveText(booking.review.limit)
   await expect(page).toHaveURL("/book")
 })
@@ -189,12 +226,12 @@ test("the hourly limit (5 saved bookings) stops the sixth before any request", a
     return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, job: "RT-0001" }) })
   })
   await page.addInitScript((n) => localStorage.setItem("rt-bookings", JSON.stringify(Array.from({ length: n }, () => Date.now()))), BOOKING_LIMIT)
-  await reviewAndSend(page)
+  await bookAndSend(page)
   await expect(page.locator("form").getByRole("alert")).toHaveText(booking.review.limit)
   expect(posts).toBe(0)
 })
 
-test("the review step keeps a double click to one request", async ({ page }) => {
+test("the last step keeps a double click to one request", async ({ page }) => {
   let posts = 0
   await page.route("/api/book", async (r) => {
     posts++
@@ -298,6 +335,9 @@ test("the Worker takes ordinary punctuation in the description and refuses contr
         }),
         env
       )
+    // A visit needs no words, even on an open fault.
+    const slot = bookingDays(new Date(), site.hours, holidays)[0]!.slots[0]
+    expect((await ticket({ kind: "book", slot, problem: undefined })).status).toBe(200)
     expect((await ticket({})).status).toBe(200)
     expect((await ticket({ problem: undefined })).status).toBe(400) // no words
     expect((await ticket({ fault: "Battery" })).status).toBe(400) // a listed fault still needs a service
@@ -314,6 +354,7 @@ test.describe("POST /api/book", () => {
     for (const bad of [
       valid, // a booking with no slot
       { ...valid, kind: "quote" }, // a quote with no service
+      { ...valid, kind: "quote", service: "iphone", fault: "Not sure" }, // a quote with nothing to price
       { ...valid, kind: "quote", service: "iphone", website: "spam" },
       { ...valid, kind: "quote", service: "iphone", elapsed: 800 },
       { ...valid, kind: "quote", service: "iphone", phone: "12345" },

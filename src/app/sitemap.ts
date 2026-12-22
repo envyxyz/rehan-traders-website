@@ -18,11 +18,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 7 Nov 2026: every page got a new title and description, and some got in-copy links.
   // 15 Nov 2026: repair pages got a second (detail) photo; brand pages, the Hafeez Center page (/visit) and the price guide added.
   const lastModified = "2026-11-15"
+  // 23 Dec 2026: headings, titles, questions and links on the home, repairs, reviews, FAQ, repair and brand pages.
+  const changed = "2026-12-23"
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${site.url}/`,
-      lastModified,
+      lastModified: changed,
       images: [
         `${site.url}/images/storefront-1280.webp`,
         `${site.url}/images/microscope-bench-1280.webp`,
@@ -31,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${site.url}/repairs`,
-      lastModified,
+      lastModified: changed,
     },
     {
       url: `${site.url}/quote`,
@@ -54,11 +56,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${site.url}/reviews`,
-      lastModified,
+      lastModified: changed,
     },
     {
       url: `${site.url}/faq`,
-      lastModified,
+      lastModified: changed,
     },
     {
       url: `${site.url}/guides`,
@@ -85,13 +87,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 13 Nov 2026: every repair page got its long section and more questions.
   const serviceRoutes: MetadataRoute.Sitemap = services.map((s) => ({
     url: `${site.url}/repairs/${s.slug}`,
-    lastModified: "2026-11-15",
+    lastModified: changed,
     images: [s.image, s.detailPhoto].filter(Boolean).map((n) => `${site.url}/images/${n}-1280.webp`),
   }))
 
   const brandRoutes: MetadataRoute.Sitemap = brands.map((b) => ({
     url: `${site.url}/repairs/${b.slug}`,
-    lastModified: "2026-11-23", // 23 Nov: each brand page answers the "service center" search
+    lastModified: changed,
     images: [b.image, b.detailPhoto].filter(Boolean).map((n) => `${site.url}/images/${n}-1280.webp`),
   }))
 

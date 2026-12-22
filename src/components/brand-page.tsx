@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { BookButton } from "@/components/book-button"
+import { BrandLinks } from "@/components/brand-links"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { CtaBand } from "@/components/cta-band"
 import { Icon, WhatsAppIcon } from "@/components/icon"
@@ -13,7 +14,7 @@ import { ReviewCard } from "@/components/review-card"
 import { Heading, Linked, Text } from "@/components/typography"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
-import { actions, brandPage, breadcrumbs, guidesPage, repairsPage, site } from "@/content"
+import { actions, brandPage, breadcrumbs, guidesPage, nav, repairsPage, site } from "@/content"
 import { brands, guides, reviews, services, type Brand } from "@/content-large"
 import { brandServiceSchema, faqSchema, storeSchema } from "@/lib/schema"
 import { cn } from "@/lib/utils"
@@ -36,6 +37,11 @@ export function BrandPage({ brand }: { brand: Brand }) {
         <a href={site.whatsapp.withText(brandPage.whatsapp(brand.name))} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-from={from} aria-label={actions.whatsappLabel}>
           <WhatsAppIcon />
           {actions.whatsapp}
+        </a>
+      </Button>
+      <Button asChild size="lg" variant="line">
+        <a href={site.phone.href} data-track="call" data-track-from={from}>
+          {nav.call}
         </a>
       </Button>
     </div>
@@ -99,6 +105,7 @@ export function BrandPage({ brand }: { brand: Brand }) {
                   ),
                 },
                 { title: a.time, text: brand.answers.time },
+                { title: a.price, text: <Linked link={a.priceLink}>{a.priceText}</Linked> },
               ]}
             />
           </div>
@@ -227,22 +234,7 @@ export function BrandPage({ brand }: { brand: Brand }) {
       <Section tone={proof.length > 0 ? "panel" : "paper"}>
         <Container>
           <h2 className="font-display text-title-md text-ink">{brandPage.otherBrandsTitle}</h2>
-          <ul className="mt-2 flex flex-wrap gap-x-6">
-            {others.map((b) => (
-              <li key={b.slug}>
-                <Link href={`/repairs/${b.slug}`} className="flex min-h-11 items-center gap-1.5 py-2 text-body-sm text-ink underline-offset-4 hover:underline">
-                  {b.name}
-                  <Icon icon={ArrowRight} size="sm" className="shrink-0" />
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/repairs/iphone" className="flex min-h-11 items-center gap-1.5 py-2 text-body-sm text-ink underline-offset-4 hover:underline">
-                {brandPage.apple}
-                <Icon icon={ArrowRight} size="sm" className="shrink-0" />
-              </Link>
-            </li>
-          </ul>
+          <BrandLinks items={others} />
         </Container>
       </Section>
 

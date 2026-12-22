@@ -6,7 +6,7 @@ import { displayPhone, isBookableSlot, normalizePhone, slotLabel } from "../src/
 
 export type BookEnv = { BOOKING_WEBHOOK_URL?: string; BOOKING_WEBHOOK_SECRET?: string }
 
-const MIN_FILL_MS = 3000 // people take longer than this to answer five steps; simple bots do not
+const MIN_FILL_MS = 3000 // people take longer than this to answer four steps; simple bots do not
 // The Apps Script takes 4 s for a plain booking and longer with photos (Drive lookups, attachments, the email).
 const WEBHOOK_TIMEOUT_MS = 25000
 const MAX_BODY = 4096
@@ -65,7 +65,7 @@ const Booking = z
     elapsed: z.number().min(MIN_FILL_MS),
   })
   .strict()
-  .refine((b) => !openFaults.includes(b.fault) || !!b.problem)
+  .refine((b) => b.kind === "book" || !openFaults.includes(b.fault) || !!b.problem)
   // A quote has no slot. It names a service, or (the ticket form on /quote) is an open fault with the customer's words.
   .refine((b) =>
     b.kind === "quote" ? b.slot === null && (!!b.service || (openFaults.includes(b.fault) && !!b.problem)) : b.slot !== null && isBookableSlot(b.slot, new Date(), site.hours, holidays)

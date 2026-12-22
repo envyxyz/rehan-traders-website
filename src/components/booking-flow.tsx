@@ -13,13 +13,12 @@ import { PhotoPicker, type Photo } from "@/components/photo-picker"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem, TogglePill } from "@/components/ui/radio-group"
 import { TimeWheel } from "@/components/time-wheel"
-import { actions, priceMode, site } from "@/content"
+import { actions, nav, priceMode, site } from "@/content"
 import { booking, faults, holidays, services, type BookingSummary } from "@/content-large"
 import {
   BOOKING_KEY,
   BOOKING_LIMIT,
   bookingDays,
-  displayPhone,
   localRef,
   normalizePhone,
   now,
@@ -33,7 +32,7 @@ import { busyStart, busyStop } from "@/lib/busy"
 import { track } from "@/lib/track"
 import { cn, nextField } from "@/lib/utils"
 
-const STEPS = ["device", "fault", "time", "details", "review"] as const
+const STEPS = ["device", "fault", "time", "details"] as const
 type Step = (typeof STEPS)[number]
 
 type Draft = {
@@ -63,7 +62,7 @@ const dayParts = (date: string) => {
 }
 
 /**
- * One question per step: device, fault, visit time, name and number, review. Used by /book and by the
+ * One question per step: device, fault, visit time, then name and number with a summary. Used by /book and by the
  * BookingSheet behind every Book button. `service` (a slug) narrows the fault chips and, while prices are
  * in quote mode, offers "Get a quote" instead of a visit time.
  */
@@ -139,7 +138,6 @@ export function BookingFlow({ service, device, onDone, onBack }: { service?: str
     if (step === "device") return draft.device ? go("fault") : setError(booking.device.pickError)
     if (step === "fault") {
       if (!fault) return setError(booking.fault.pickError)
-      if (openFault && !problem) return setError(booking.fault.describeError)
       if (/[^\P{Cc}\n\t]/u.test(problem)) return setError(booking.fault.problemError) // the Worker refuses control characters
       if (openFault && photos.some((p) => !p.id)) return setError(booking.fault.wait)
       // Slots are worked out when the step opens, so past times never show.
@@ -156,8 +154,7 @@ export function BookingFlow({ service, device, onDone, onBack }: { service?: str
       set({ kind: "book" })
       return go("details")
     }
-    if (step === "details") return nameOk && phone ? go("review") : setError("details")
-    if (step === "review") void submit()
+    if (step === "details") return nameOk && phone ? void submit() : setError("details")
   }
 
   function back() {
@@ -167,6 +164,7 @@ export function BookingFlow({ service, device, onDone, onBack }: { service?: str
   }
 
   async function submit() {
+    if (sending) return
     if (recentBookings().length >= BOOKING_LIMIT) return setError(booking.review.limit)
     setSending(true)
     const body = {
@@ -276,7 +274,7 @@ export function BookingFlow({ service, device, onDone, onBack }: { service?: str
         {step === "fault" && openFault && (
           <div className="flex animate-rise flex-col gap-4 motion-reduce:animate-none">
             <div className="flex flex-col gap-2">
-              <Label htmlFor={`${ids}-problem`}>{booking.fault.describe}</Label>
+              <Label htmlFor={`${ids}-problem`}>{booking.fault.describeOptional}</Label>
               <Textarea
                 id={`${ids}-problem`}
                 maxLength={500}
@@ -366,7 +364,7 @@ export function BookingFlow({ service, device, onDone, onBack }: { service?: str
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel"
-                enterKeyHint="next"
+                enterKeyHint="done"
                 maxLength={20}
                 placeholder={booking.details.phonePlaceholder}
                 value={draft.phone}
@@ -383,26 +381,21 @@ export function BookingFlow({ service, device, onDone, onBack }: { service?: str
                 {booking.details.phoneHint}
               </p>
             </div>
+            <dl className="divide-y divide-hairline rounded-lg border border-hairline">
+              {[
+                [booking.review.device, draft.device],
+                [booking.review.fault, fault],
+                ...(problem ? [[booking.review.problem, problem]] : []),
+                ...(photoIds.length ? [[booking.review.photos, booking.review.photoCount(photoIds.length)]] : []),
+                [booking.review.visit, draft.kind === "quote" ? booking.review.quoteVisit : slotLabel(draft.slot!, tz)],
+              ].map(([label, value]) => (
+                <div key={label} className="flex gap-4 px-4 py-3">
+                  <dt className="w-20 shrink-0 text-body-sm text-steel">{label}</dt>
+                  <dd className="min-w-0 text-body-md font-semibold break-words text-ink">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        )}
-
-        {step === "review" && (
-          <dl className="divide-y divide-hairline rounded-lg border border-hairline">
-            {[
-              [booking.review.device, draft.device],
-              [booking.review.fault, fault],
-              ...(problem ? [[booking.review.problem, problem]] : []),
-              ...(photoIds.length ? [[booking.review.photos, booking.review.photoCount(photoIds.length)]] : []),
-              [booking.review.visit, draft.kind === "quote" ? booking.review.quoteVisit : slotLabel(draft.slot!, tz)],
-              [booking.review.name, draft.name.trim()],
-              [booking.review.phone, phone && displayPhone(phone)],
-            ].map(([label, value]) => (
-              <div key={label} className="flex gap-4 px-4 py-3">
-                <dt className="w-20 shrink-0 text-body-sm text-steel">{label}</dt>
-                <dd className="min-w-0 text-body-md font-semibold break-words text-ink">{value}</dd>
-              </div>
-            ))}
-          </dl>
         )}
 
         {error && !detailsError && (
@@ -411,6 +404,16 @@ export function BookingFlow({ service, device, onDone, onBack }: { service?: str
           </p>
         )}
       </div>
+
+      <p className="flex flex-wrap items-center gap-x-5 text-body-sm text-steel">
+        {booking.other.lead}
+        <a href={site.whatsapp.withText(booking.draftWhatsapp(draft.device, fault))} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-from="book_form" className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4">
+          {booking.other.whatsapp}
+        </a>
+        <a href={site.phone.href} data-track="call" data-track-from="book_form" className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4">
+          {nav.call}
+        </a>
+      </p>
 
       {/* Honeypot: off-screen and inert (no focus, no screen reader), so only bots fill it. */}
       <input ref={honeypot} name="website" type="url" tabIndex={-1} autoComplete="off" inert className="sr-only" aria-label={booking.details.honeypot} />
@@ -429,6 +432,11 @@ export function BookingFlow({ service, device, onDone, onBack }: { service?: str
             size="lg"
             still
             onClick={() => {
+              // A visit can skip the description; a quote has nothing to price without it.
+              if (openFault && !problem) {
+                setStep("fault")
+                return setError(booking.fault.describeError)
+              }
               set({ kind: "quote" })
               go("details")
             }}
@@ -436,8 +444,9 @@ export function BookingFlow({ service, device, onDone, onBack }: { service?: str
             {actions.getQuote}
           </Button>
         )}
-        <Button type="submit" variant="outline" size="lg" still className="min-w-32 flex-1 justify-between" disabled={sending}>
-          {step !== "review" ? booking.next : sending ? booking.review.sending : draft.kind === "quote" ? actions.getQuote : booking.review.submit}
+        {/* The same button moves on and sends, so the second click of a double click must not count. */}
+        <Button type="submit" variant="outline" size="lg" still className="min-w-32 flex-1 justify-between" disabled={sending} onClick={(e) => e.detail > 1 && e.preventDefault()}>
+          {step !== "details" ? booking.next : sending ? booking.review.sending : draft.kind === "quote" ? actions.getQuote : booking.review.submit}
           <Icon icon={ArrowRight} />
         </Button>
       </div>

@@ -242,6 +242,11 @@ export const faq: readonly { q: string; a: string; link?: InlineLink }[] = [
     a: facts.certified,
   },
   {
+    q: "Mobile pani mein gir gaya. What should I do first?",
+    a: "Switch it off and do not charge it. Skip the rice and the hair dryer, and bring it to Shop G-88, Hafeez Center, Lahore as soon as you can, because water left on the board corrodes it. Our guide on a phone that fell in water lists the steps in order.",
+    link: { phrase: "guide on a phone that fell in water", href: "/guides/phone-fell-in-water" },
+  },
+  {
     q: "How long does a phone repair take at Rehan Traders?",
     a: `${facts.turnaround} ${facts.turnaroundFold}`,
   },
@@ -361,6 +366,7 @@ export const home = {
   },
   pricing: {
     title: "How pricing works",
+    guide: { label: "What decides a repair price", href: "/guides/what-decides-phone-repair-price-lahore" },
     points: [
       { title: "Parts prices change daily", text: "A price list online would be wrong by tomorrow, so your repair is priced on the day." },
       { title: "The check is free", text: "The shop tells you what is wrong, whether it can be repaired, what it will cost and how long it will take." },
@@ -441,7 +447,7 @@ export const breadcrumbs = {
 } as const
 
 export const repairsPage = {
-  title: "Repairs",
+  title: "Mobile phone and tablet repair in Lahore",
   lede: "Phone and tablet repairs at Shop G-88, Hafeez Center, Lahore. Every repair starts with a free check, and when only the glass is cracked, the shop does a glass-only repair.",
   link: { phrase: "glass-only repair", href: touchGlassHref },
   problemsTitle: "What's wrong with your phone?",
@@ -449,13 +455,15 @@ export const repairsPage = {
   howItWorks: "How it works",
   faqTitle: "Questions about this repair",
   relatedTitle: "Related repairs",
+  byBrandTitle: "This repair by phone brand",
   answersTitle: "What you need to know",
   answers: {
     model: "Can you fix my model?",
     what: "What will you do?",
     time: "How long will it take?",
     price: "How is the price decided?",
-    priceText: "Parts prices change daily, so prices are not listed here. The check is free, you hear the price before work starts, and you decide.",
+    priceText: "Parts prices change daily, so prices are not listed here. The check is free, you hear the price before work starts, and you decide. Our guide explains what decides a repair price.",
+    priceLink: { phrase: "what decides a repair price", href: "/guides/what-decides-phone-repair-price-lahore" },
     warranty: "What about warranty?",
     warrantyText: facts.warranty,
     next: "What happens next?",
@@ -773,7 +781,7 @@ export const seo = {
   },
   bookConfirmed: { title: "Booking confirmed", description: "Your Rehan Traders booking." },
   repairs: {
-    title: "Phone and tablet repair in Lahore",
+    title: "Mobile phone and tablet repair in Lahore",
     description: "Phone and tablet repair at Hafeez Center, Lahore: Samsung, iPhone, Pixel, OnePlus, Oppo, Vivo, Infinix, Xiaomi, Tecno. Free check.",
   },
   reviews: {
